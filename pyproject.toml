@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "winregrc"
-version = "20261213"
+version = "20261231"
 description = "Windows Registry resources (winregrc)"
 maintainers = [
     { name = "Joachim Metz", email = "joachim.metz@gmail.com" },
@@ -57,8 +57,13 @@ dependencies = [
     "libvshadow-python >= 20160109",
     "libvslvm-python >= 20160109",
     "pytsk3 >= 20210419",
+]
+
+[project.optional-dependencies]
+all = [
     "xattr >= 0.7.2 ; platform_system != \"Windows\"",
 ]
+xattr = ["xattr >= 0.7.2 ; platform_system != \"Windows\""]
 
 [project.scripts]
 appcompatcache = "winregrc.scripts.appcompatcache:Main"
